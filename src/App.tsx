@@ -5,6 +5,8 @@ import { supabase } from './lib/supabase'
 import Login from './pages/Login'
 import Unauthorized from './pages/Unauthorized'
 import AdminDashboard from './pages/AdminDashboard'
+import AdminsPage from './pages/AdminsPage'
+import AdminLayout from './components/AdminLayout'
 
 function AuthGuard({
   session,
@@ -69,10 +71,13 @@ export default function App() {
           path="/"
           element={
             <AuthGuard session={session} isAdmin={isAdmin}>
-              <AdminDashboard session={session!} />
+              <AdminLayout session={session!} />
             </AuthGuard>
           }
-        />
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="admins" element={<AdminsPage />} />
+        </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

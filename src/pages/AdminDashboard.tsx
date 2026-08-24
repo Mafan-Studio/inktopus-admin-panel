@@ -1,11 +1,6 @@
 import styled from '@emotion/styled'
+import { useOutletContext } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
-import AdminNavbar from '../components/AdminNavbar'
-
-const PageWrapper = styled.div`
-  min-height: 100vh;
-  background: #fafafa;
-`
 
 const PlaceholderCard = styled.div`
   background: #fff;
@@ -13,12 +8,6 @@ const PlaceholderCard = styled.div`
   padding: 40px;
   border: 1px solid #eee;
   text-align: center;
-`
-
-const Main = styled.main`
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 48px 24px 80px;
 `
 
 const Title = styled.h1`
@@ -33,20 +22,13 @@ const Sub = styled.p`
   color: #888;
 `
 
-interface AdminDashboardProps {
-  session: Session
-}
+export default function AdminDashboard() {
+  const session = useOutletContext<Session>()
 
-export default function AdminDashboard({ session }: AdminDashboardProps) {
   return (
-    <PageWrapper>
-      <AdminNavbar />
-      <Main>
-        <PlaceholderCard>
-          <Title>Welcome, {session.user.email}</Title>
-          <Sub>Stats, user list, and subscription management land in the next step.</Sub>
-        </PlaceholderCard>
-      </Main>
-    </PageWrapper>
+    <PlaceholderCard>
+      <Title>Welcome, {session.user.email}</Title>
+      <Sub>Stats, user list, and subscription management land in the next step.</Sub>
+    </PlaceholderCard>
   )
 }
