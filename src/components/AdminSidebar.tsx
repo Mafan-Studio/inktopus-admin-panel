@@ -26,20 +26,6 @@ const LogoRow = styled.div`
   margin-bottom: 8px;
 `
 
-const AdminBadge = styled.span`
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #f28cb7;
-  background: rgba(242, 140, 183, 0.12);
-  padding: 3px 9px;
-  border-radius: 20px;
-  margin-left: 24px;
-  margin-bottom: 24px;
-  width: fit-content;
-`
-
 const NavSection = styled.nav`
   display: flex;
   flex-direction: column;
@@ -111,7 +97,6 @@ export default function AdminSidebar() {
       <LogoRow>
         <InktopusLogo variant="secondary" />
       </LogoRow>
-      <AdminBadge>Admin</AdminBadge>
 
       <NavSection>
         <StyledNavLink to="/" end>
