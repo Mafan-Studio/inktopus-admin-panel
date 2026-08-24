@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { BiGridAlt, BiShieldQuarter, BiLogOut } from 'react-icons/bi'
+import { BiGridAlt, BiUser, BiShieldQuarter, BiLogOut } from 'react-icons/bi'
 import { supabase } from '../lib/supabase'
 import { InktopusLogo } from './InktopusLogo'
 
@@ -116,6 +116,9 @@ export default function AdminSidebar() {
       <NavSection>
         <StyledNavLink to="/" end>
           <BiGridAlt /> Dashboard
+        </StyledNavLink>
+        <StyledNavLink to="/users">
+          <BiUser /> Users
         </StyledNavLink>
         <StyledNavLink to="/admins">
           <BiShieldQuarter /> Admins

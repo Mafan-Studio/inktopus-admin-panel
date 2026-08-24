@@ -6,6 +6,7 @@ import Login from './pages/Login'
 import Unauthorized from './pages/Unauthorized'
 import AdminDashboard from './pages/AdminDashboard'
 import AdminsPage from './pages/AdminsPage'
+import UsersPage from './pages/UsersPage'
 import AdminLayout from './components/AdminLayout'
 
 function AuthGuard({
@@ -76,6 +77,7 @@ export default function App() {
           }
         >
           <Route index element={<AdminDashboard />} />
+          <Route path="users" element={<UsersPage />} />
           <Route path="admins" element={<AdminsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
