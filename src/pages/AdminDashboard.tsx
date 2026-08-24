@@ -1,6 +1,7 @@
 import styled from '@emotion/styled'
 import { useEffect, useState } from 'react'
 import { BiUser, BiCrown, BiBoltCircle, BiCalendarWeek } from 'react-icons/bi'
+import { BarChart } from '@mantine/charts'
 import { supabase } from '../lib/supabase'
 
 const Grid = styled.div`
@@ -75,34 +76,6 @@ const ChartSub = styled.p`
   margin-bottom: 24px;
 `
 
-const ChartWrapper = styled.div`
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  height: 160px;
-`
-
-const Bar = styled.div<{ height: number }>`
-  flex: 1;
-  height: ${({ height }) => Math.max(height, 1.5)}%;
-  background: linear-gradient(180deg, #f28cb7, #e06fa0);
-  border-radius: 3px 3px 0 0;
-  min-width: 2px;
-  transition: opacity 0.15s;
-
-  &:hover {
-    opacity: 0.75;
-  }
-`
-
-const ChartFooter = styled.div`
-  display: flex;
-  justify-content: space-between;
-  margin-top: 8px;
-  font-size: 0.75rem;
-  color: #bbb;
-`
-
 const EmptyState = styled.p`
   text-align: center;
   color: #aaa;
@@ -156,10 +129,15 @@ export default function AdminDashboard() {
   }, [])
 
   const roughMrr = stats ? (stats.activeProCount * proPrice).toFixed(2) : '0.00'
-  const maxFixes = Math.max(...daily.map((d) => d.total_fixes), 1)
 
   const formatShortDate = (iso: string) =>
     new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+
+  const chartData = daily.map((day) => ({
+    date: formatShortDate(day.date),
+    Fixes: day.total_fixes,
+    'Active users': day.active_users,
+  }))
 
   if (loading) {
     return <EmptyState>Loading...</EmptyState>
@@ -216,21 +194,17 @@ export default function AdminDashboard() {
         {daily.length === 0 ? (
           <EmptyState>No usage data yet.</EmptyState>
         ) : (
-          <>
-            <ChartWrapper>
-              {daily.map((day) => (
-                <Bar
-                  key={day.date}
-                  height={(day.total_fixes / maxFixes) * 100}
-                  title={`${day.date}: ${day.total_fixes} fixes, ${day.active_users} active users`}
-                />
-              ))}
-            </ChartWrapper>
-            <ChartFooter>
-              <span>{formatShortDate(daily[0].date)}</span>
-              <span>{formatShortDate(daily[daily.length - 1].date)}</span>
-            </ChartFooter>
-          </>
+          <BarChart
+            h={260}
+            data={chartData}
+            dataKey="date"
+            series={[
+              { name: 'Fixes', color: '#f28cb7' },
+              { name: 'Active users', color: '#2a1a3e' },
+            ]}
+            tickLine="y"
+            gridAxis="y"
+          />
         )}
       </Card>
     </>
