@@ -88,6 +88,50 @@ const Select = styled.select`
   }
 `
 
+const DateInput = styled.input`
+  padding: 10px 12px;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: #1a1a2e;
+  background: #fafafa;
+
+  &:focus {
+    border-color: #f28cb7;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(242, 140, 183, 0.1);
+  }
+`
+
+const QuickGrantRow = styled.div`
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+`
+
+const QuickGrantBtn = styled.button`
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #888;
+  background: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-radius: 20px;
+  transition: all 0.15s;
+
+  &:hover {
+    border-color: #f28cb7;
+    color: #f28cb7;
+  }
+`
+
+const Hint = styled.p`
+  font-size: 0.75rem;
+  color: #aaa;
+  margin-top: 4px;
+`
+
 const SaveButton = styled.button<{ loading?: boolean }>`
   width: 100%;
   padding: 12px;
@@ -162,20 +206,25 @@ interface EditSubscriptionModalProps {
   email: string
   currentPlan: string
   currentStatus: string
+  currentPeriodEnd: string | null
   onClose: () => void
   onSaved: () => void
 }
+
+const toDateInputValue = (iso: string | null) => (iso ? iso.slice(0, 10) : '')
 
 export default function EditSubscriptionModal({
   userId,
   email,
   currentPlan,
   currentStatus,
+  currentPeriodEnd,
   onClose,
   onSaved,
 }: EditSubscriptionModalProps) {
   const [plan, setPlan] = useState(currentPlan)
   const [status, setStatus] = useState(currentStatus)
+  const [periodEnd, setPeriodEnd] = useState(toDateInputValue(currentPeriodEnd))
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [history, setHistory] = useState<UsageDay[]>([])
@@ -186,6 +235,14 @@ export default function EditSubscriptionModal({
       .then(({ data }) => setHistory((data as UsageDay[]) ?? []))
   }, [userId])
 
+  const grantFor = (days: number) => {
+    const date = new Date()
+    date.setDate(date.getDate() + days)
+    setPeriodEnd(date.toISOString().slice(0, 10))
+    setPlan('pro')
+    setStatus('active')
+  }
+
   const handleSave = async () => {
     setError('')
     setSaving(true)
@@ -194,6 +251,7 @@ export default function EditSubscriptionModal({
       p_user_id: userId,
       p_plan: plan,
       p_status: status,
+      p_period_end: periodEnd ? new Date(periodEnd).toISOString() : null,
     })
 
     setSaving(false)
@@ -237,6 +295,31 @@ export default function EditSubscriptionModal({
             <option value="active">Active</option>
             <option value="expired">Expired</option>
           </Select>
+        </FieldWrapper>
+
+        <FieldWrapper>
+          <Label htmlFor="periodEnd">Access until (optional)</Label>
+          <DateInput
+            id="periodEnd"
+            type="date"
+            value={periodEnd}
+            onChange={(e) => setPeriodEnd(e.target.value)}
+          />
+          <Hint>Leave blank for no expiry. Auto-reverts to Free once this date passes.</Hint>
+          <QuickGrantRow>
+            <QuickGrantBtn type="button" onClick={() => grantFor(7)}>
+              +1 week free
+            </QuickGrantBtn>
+            <QuickGrantBtn type="button" onClick={() => grantFor(30)}>
+              +1 month free
+            </QuickGrantBtn>
+            <QuickGrantBtn type="button" onClick={() => grantFor(90)}>
+              +3 months free
+            </QuickGrantBtn>
+            <QuickGrantBtn type="button" onClick={() => setPeriodEnd('')}>
+              Clear
+            </QuickGrantBtn>
+          </QuickGrantRow>
         </FieldWrapper>
 
         <SaveButton onClick={handleSave} disabled={saving} loading={saving}>

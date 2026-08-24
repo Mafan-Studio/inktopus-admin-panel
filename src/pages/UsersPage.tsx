@@ -197,6 +197,7 @@ export default function UsersPage() {
           email={selectedUser.email}
           currentPlan={selectedUser.plan}
           currentStatus={selectedUser.status}
+          currentPeriodEnd={selectedUser.current_period_end}
           onClose={() => setSelectedUser(null)}
           onSaved={() => loadUsers(page, search)}
         />
