@@ -7,18 +7,18 @@ const PageWrapper = styled.div`
   background: #fafafa;
 `
 
-const Main = styled.main`
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 48px 24px 80px;
-`
-
 const PlaceholderCard = styled.div`
   background: #fff;
   border-radius: 20px;
   padding: 40px;
   border: 1px solid #eee;
   text-align: center;
+`
+
+const Main = styled.main`
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
 `
 
 const Title = styled.h1`
