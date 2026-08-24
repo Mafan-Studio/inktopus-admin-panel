@@ -211,7 +211,7 @@ const ErrorMsg = styled.div`
 
 export default function Login() {
   const navigate = useNavigate()
-  const [email, setEmail] = useState('')
+  const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -220,6 +220,18 @@ export default function Login() {
     e.preventDefault()
     setError('')
     setLoading(true)
+
+    // signInWithPassword only accepts an email, never a username - resolve
+    // it first. Always fall through to signInWithPassword with *some*
+    // email (real or a dummy placeholder) so a bad username can't be
+    // distinguished from a wrong password via a different error path.
+    let email = identifier
+    if (!identifier.includes('@')) {
+      const { data } = await supabase.rpc('resolve_username_to_email', {
+        p_username: identifier,
+      })
+      email = data || 'no-such-user@invalid.inktopus.app'
+    }
 
     const { error: authError } = await supabase.auth.signInWithPassword({ email, password })
 
@@ -255,19 +267,19 @@ export default function Login() {
             {error && <ErrorMsg>{error}</ErrorMsg>}
 
             <FieldWrapper>
-              <Label htmlFor="email">Email address</Label>
+              <Label htmlFor="identifier">Username or email</Label>
               <InputWrapper>
                 <InputIcon>
                   <BiEnvelope />
                 </InputIcon>
                 <Input
-                  id="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  id="identifier"
+                  type="text"
+                  placeholder="Username or email"
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
                   required
-                  autoComplete="email"
+                  autoComplete="username"
                 />
               </InputWrapper>
             </FieldWrapper>
