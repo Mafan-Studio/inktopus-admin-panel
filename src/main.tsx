@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { Global, css } from '@emotion/react'
+import 'tabulify/dist/index.esm.css'
 import App from './App'
 
 const globalStyles = css`
@@ -47,6 +48,30 @@ const globalStyles = css`
   select {
     font-family: inherit;
     outline: none;
+  }
+
+  /* tabulify overrides to match the Inktopus pink/navy palette */
+  .tabulify-head tr th {
+    background: #fafafa;
+    color: #aaa;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .tabulify-body tr:hover {
+    background: rgba(242, 140, 183, 0.04);
+  }
+
+  .tabulify-pagination button.active {
+    border-color: #f28cb7;
+    color: #f28cb7;
+  }
+
+  .tabulify-loader {
+    border-color: #f28cb7;
+    border-bottom-color: transparent;
   }
 `
 

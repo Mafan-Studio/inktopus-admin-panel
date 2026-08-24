@@ -2,6 +2,8 @@ import styled from '@emotion/styled'
 import { useEffect, useState, useCallback } from 'react'
 import { keyframes } from '@emotion/react'
 import { BiLoaderAlt, BiTrash, BiUserPlus } from 'react-icons/bi'
+import { Table } from 'tabulify'
+import type { Column } from 'tabulify'
 import { supabase } from '../lib/supabase'
 
 const spin = keyframes`
@@ -92,29 +94,6 @@ const ErrorMsg = styled.div`
   margin-bottom: 20px;
 `
 
-const Table = styled.table`
-  width: 100%;
-  border-collapse: collapse;
-`
-
-const Th = styled.th`
-  text-align: left;
-  padding: 10px 12px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #aaa;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  border-bottom: 2px solid #f0f0f0;
-`
-
-const Td = styled.td`
-  padding: 14px 12px;
-  font-size: 0.9rem;
-  color: #444;
-  border-bottom: 1px solid #f8f8f8;
-`
-
 const RemoveBtn = styled.button`
   display: flex;
   align-items: center;
@@ -136,13 +115,6 @@ const RemoveBtn = styled.button`
     opacity: 0.5;
     cursor: not-allowed;
   }
-`
-
-const EmptyState = styled.p`
-  text-align: center;
-  color: #aaa;
-  font-size: 0.9rem;
-  padding: 32px 0;
 `
 
 interface Admin {
@@ -209,6 +181,20 @@ export default function AdminsPage() {
     loadAdmins()
   }
 
+  const columns: Column<Admin>[] = [
+    { title: 'Email', key: 'email' },
+    { title: 'Username', key: 'username', render: (value) => (value as string) ?? '—' },
+    {
+      title: '',
+      key: 'id',
+      render: (value) => (
+        <RemoveBtn onClick={() => handleRemove(value as string)} disabled={removingId === value}>
+          <BiTrash /> Remove
+        </RemoveBtn>
+      ),
+    },
+  ]
+
   return (
     <Card>
       <Title>Admins</Title>
@@ -236,37 +222,7 @@ export default function AdminsPage() {
         </AddButton>
       </AddForm>
 
-      {loadingList ? (
-        <EmptyState>Loading...</EmptyState>
-      ) : admins.length === 0 ? (
-        <EmptyState>No admins found.</EmptyState>
-      ) : (
-        <Table>
-          <thead>
-            <tr>
-              <Th>Email</Th>
-              <Th>Username</Th>
-              <Th></Th>
-            </tr>
-          </thead>
-          <tbody>
-            {admins.map((admin) => (
-              <tr key={admin.id}>
-                <Td>{admin.email}</Td>
-                <Td>{admin.username ?? '—'}</Td>
-                <Td>
-                  <RemoveBtn
-                    onClick={() => handleRemove(admin.id)}
-                    disabled={removingId === admin.id}
-                  >
-                    <BiTrash /> Remove
-                  </RemoveBtn>
-                </Td>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-      )}
+      <Table<Admin> columns={columns} dataSource={admins} dataIndex="id" loading={loadingList} />
     </Card>
   )
 }

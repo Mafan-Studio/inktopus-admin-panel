@@ -1,6 +1,8 @@
 import styled from '@emotion/styled'
 import { useEffect, useState, useCallback } from 'react'
-import { BiSearch, BiChevronLeft, BiChevronRight } from 'react-icons/bi'
+import { BiSearch } from 'react-icons/bi'
+import { Table } from 'tabulify'
+import type { Column } from 'tabulify'
 import { supabase } from '../lib/supabase'
 import EditSubscriptionModal from '../components/EditSubscriptionModal'
 
@@ -63,38 +65,6 @@ const SearchInput = styled.input`
   }
 `
 
-const Table = styled.table`
-  width: 100%;
-  border-collapse: collapse;
-`
-
-const Th = styled.th`
-  text-align: left;
-  padding: 10px 12px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #aaa;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  border-bottom: 2px solid #f0f0f0;
-`
-
-const Td = styled.td`
-  padding: 14px 12px;
-  font-size: 0.9rem;
-  color: #444;
-  border-bottom: 1px solid #f8f8f8;
-`
-
-const Row = styled.tr`
-  cursor: pointer;
-  transition: background 0.1s;
-
-  &:hover {
-    background: rgba(242, 140, 183, 0.04);
-  }
-`
-
 const PlanBadge = styled.span<{ pro?: boolean }>`
   display: inline-flex;
   padding: 3px 10px;
@@ -115,54 +85,6 @@ const StatusBadge = styled.span<{ active?: boolean }>`
   color: ${({ active }) => (active ? '#16a34a' : '#aaa')};
 `
 
-const EmptyState = styled.p`
-  text-align: center;
-  color: #aaa;
-  font-size: 0.9rem;
-  padding: 32px 0;
-`
-
-const PaginationRow = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 20px;
-`
-
-const PageInfo = styled.p`
-  font-size: 0.85rem;
-  color: #888;
-`
-
-const PageBtn = styled.button`
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #888;
-  background: #fff;
-  border: 1.5px solid #e0e0e0;
-  transition: all 0.15s;
-
-  &:hover:not(:disabled) {
-    border-color: #f28cb7;
-    color: #f28cb7;
-  }
-
-  &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-`
-
-const PageBtnGroup = styled.div`
-  display: flex;
-  gap: 8px;
-`
-
 interface AdminUser {
   id: string
   email: string
@@ -175,11 +97,34 @@ interface AdminUser {
   total_count: number
 }
 
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+
+const columns: Column<AdminUser>[] = [
+  { title: 'Email', key: 'email' },
+  {
+    title: 'Joined',
+    key: 'created_at',
+    render: (value) => formatDate(value as string),
+  },
+  {
+    title: 'Plan',
+    key: 'plan',
+    render: (value) => <PlanBadge pro={value === 'pro'}>{value}</PlanBadge>,
+  },
+  {
+    title: 'Status',
+    key: 'status',
+    render: (value) => <StatusBadge active={value === 'active'}>{value}</StatusBadge>,
+  },
+  { title: 'Fixes today', key: 'fixes_today' },
+]
+
 export default function UsersPage() {
   const [users, setUsers] = useState<AdminUser[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
-  const [page, setPage] = useState(0)
+  const [page, setPage] = useState(1)
   const [totalCount, setTotalCount] = useState(0)
   const [selectedUser, setSelectedUser] = useState<AdminUser | null>(null)
 
@@ -187,7 +132,7 @@ export default function UsersPage() {
     setLoading(true)
     const { data, error } = await supabase.rpc('admin_list_users', {
       p_limit: PAGE_SIZE,
-      p_offset: currentPage * PAGE_SIZE,
+      p_offset: (currentPage - 1) * PAGE_SIZE,
       p_search: currentSearch.trim() || null,
     })
     if (!error && data) {
@@ -197,11 +142,11 @@ export default function UsersPage() {
     setLoading(false)
   }, [])
 
-  // Debounce search - reset to page 0 on every new search term
+  // Debounce search - reset to page 1 on every new search term
   useEffect(() => {
     const timeout = setTimeout(() => {
-      setPage(0)
-      loadUsers(0, search)
+      setPage(1)
+      loadUsers(1, search)
     }, 300)
     return () => clearTimeout(timeout)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -211,11 +156,6 @@ export default function UsersPage() {
     loadUsers(page, search)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page])
-
-  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
-
-  const formatDate = (iso: string) =>
-    new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 
   return (
     <Card>
@@ -234,54 +174,22 @@ export default function UsersPage() {
         />
       </SearchWrapper>
 
-      {loading ? (
-        <EmptyState>Loading...</EmptyState>
-      ) : users.length === 0 ? (
-        <EmptyState>No users found.</EmptyState>
-      ) : (
-        <>
-          <Table>
-            <thead>
-              <tr>
-                <Th>Email</Th>
-                <Th>Joined</Th>
-                <Th>Plan</Th>
-                <Th>Status</Th>
-                <Th>Fixes today</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {users.map((user) => (
-                <Row key={user.id} onClick={() => setSelectedUser(user)}>
-                  <Td>{user.email}</Td>
-                  <Td>{formatDate(user.created_at)}</Td>
-                  <Td>
-                    <PlanBadge pro={user.plan === 'pro'}>{user.plan}</PlanBadge>
-                  </Td>
-                  <Td>
-                    <StatusBadge active={user.status === 'active'}>{user.status}</StatusBadge>
-                  </Td>
-                  <Td>{user.fixes_today}</Td>
-                </Row>
-              ))}
-            </tbody>
-          </Table>
-
-          <PaginationRow>
-            <PageInfo>
-              Page {page + 1} of {totalPages} ({totalCount} users)
-            </PageInfo>
-            <PageBtnGroup>
-              <PageBtn onClick={() => setPage((p) => p - 1)} disabled={page === 0}>
-                <BiChevronLeft /> Prev
-              </PageBtn>
-              <PageBtn onClick={() => setPage((p) => p + 1)} disabled={page + 1 >= totalPages}>
-                Next <BiChevronRight />
-              </PageBtn>
-            </PageBtnGroup>
-          </PaginationRow>
-        </>
-      )}
+      <Table<AdminUser>
+        columns={columns}
+        dataSource={users}
+        dataIndex="id"
+        loading={loading}
+        pagination={{
+          pageSize: PAGE_SIZE,
+          total: totalCount,
+          current: page,
+          onChange: setPage,
+        }}
+        onRowClick={(id) => {
+          const user = users.find((u) => u.id === id)
+          if (user) setSelectedUser(user)
+        }}
+      />
 
       {selectedUser && (
         <EditSubscriptionModal
