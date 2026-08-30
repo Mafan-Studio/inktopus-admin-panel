@@ -98,7 +98,7 @@ interface DailyUsage {
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState<Stats | null>(null)
-  const [proPrice, setProPrice] = useState(2.99)
+  const [proPrice, setProPrice] = useState(3.99)
   const [daily, setDaily] = useState<DailyUsage[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -119,7 +119,7 @@ export default function AdminDashboard() {
           cache: 'no-store',
         })
         const data = await res.json()
-        if (typeof data?.proMonthlyPriceUsd === 'number') setProPrice(data.proMonthlyPriceUsd)
+        if (typeof data?.proMonthlyPriceEur === 'number') setProPrice(data.proMonthlyPriceEur)
       } catch {
         /* keep default */
       }
@@ -182,7 +182,7 @@ export default function AdminDashboard() {
           </StatIconWrap>
           <StatContent>
             <StatLabel>Rough MRR</StatLabel>
-            <StatValue>${roughMrr}</StatValue>
+            <StatValue>€{roughMrr}</StatValue>
           </StatContent>
         </StatCard>
       </Grid>
