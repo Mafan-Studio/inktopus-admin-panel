@@ -10,7 +10,11 @@ Part of the wider [Inktopus](../Inktopus-CLAUDE.md) product. Talks to the same S
 
 - React 18 + TypeScript + Vite
 - Emotion (styled-components), mirroring `inktopus-website`'s tooling and design tokens exactly
+- Mantine 8 (`@mantine/core`, `@mantine/charts`) for UI components and stats charts
+- `tabulify` for data tables
 - Supabase Auth + Postgres (same project as the rest of Inktopus)
+
+The dashboard's MRR stat is computed from the backend's public `app-config` function (`proMonthlyPriceEur`), displayed in EUR. Admin accounts are excluded from stats and are blocked from Stripe checkout.
 
 ---
 

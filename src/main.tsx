@@ -1,11 +1,32 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { Global, css } from '@emotion/react'
-import { MantineProvider } from '@mantine/core'
+import { MantineProvider, createTheme } from '@mantine/core'
 import '@mantine/core/styles.css'
 import '@mantine/charts/styles.css'
 import 'tabulify/dist/index.esm.css'
 import App from './App'
+
+const mantineTheme = createTheme({
+  primaryColor: 'inktopus',
+  primaryShade: 6,
+  colors: {
+    // Inktopus Purple #7130c9 at index 6; index 1 is Light Purple #e9ddfb.
+    inktopus: [
+      '#f5f0fd',
+      '#e9ddfb',
+      '#d4bff6',
+      '#bc9cf0',
+      '#a57be9',
+      '#8b55df',
+      '#7130c9',
+      '#5e24ad',
+      '#4c1d8c',
+      '#3a166b',
+    ],
+  },
+  fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+})
 
 const globalStyles = css`
   *,
@@ -29,7 +50,7 @@ const globalStyles = css`
       Roboto,
       sans-serif;
     background-color: #ffffff;
-    color: #1a1a2e;
+    color: #17182b;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -53,9 +74,9 @@ const globalStyles = css`
     outline: none;
   }
 
-  /* tabulify overrides to match the Inktopus pink/navy palette */
+  /* tabulify overrides to match the Inktopus purple/navy palette */
   .tabulify-head tr th {
-    background: #fafafa;
+    background: #f9f8fc;
     color: #aaa;
     font-size: 0.75rem;
     font-weight: 700;
@@ -64,16 +85,16 @@ const globalStyles = css`
   }
 
   .tabulify-body tr:hover {
-    background: rgba(242, 140, 183, 0.04);
+    background: rgba(113, 48, 201, 0.04);
   }
 
   .tabulify-pagination button.active {
-    border-color: #f28cb7;
-    color: #f28cb7;
+    border-color: #7130c9;
+    color: #7130c9;
   }
 
   .tabulify-loader {
-    border-color: #f28cb7;
+    border-color: #7130c9;
     border-bottom-color: transparent;
   }
 `
@@ -81,7 +102,7 @@ const globalStyles = css`
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <Global styles={globalStyles} />
-    <MantineProvider>
+    <MantineProvider theme={mantineTheme}>
       <App />
     </MantineProvider>
   </React.StrictMode>

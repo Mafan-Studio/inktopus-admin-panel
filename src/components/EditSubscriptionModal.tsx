@@ -1,7 +1,7 @@
 import styled from '@emotion/styled'
 import { useEffect, useState } from 'react'
 import { keyframes } from '@emotion/react'
-import { BiX, BiLoaderAlt } from 'react-icons/bi'
+import { IconX, IconLoader2 } from '@tabler/icons-react'
 import { supabase } from '../lib/supabase'
 
 const spin = keyframes`
@@ -12,7 +12,7 @@ const spin = keyframes`
 const Overlay = styled.div`
   position: fixed;
   inset: 0;
-  background: rgba(26, 26, 46, 0.4);
+  background: rgba(23, 24, 43, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -40,7 +40,7 @@ const Header = styled.div`
 const Title = styled.h2`
   font-size: 1.2rem;
   font-weight: 800;
-  color: #1a1a2e;
+  color: #17182b;
 `
 
 const CloseBtn = styled.button`
@@ -49,13 +49,13 @@ const CloseBtn = styled.button`
   display: flex;
 
   &:hover {
-    color: #888;
+    color: #6f7080;
   }
 `
 
 const Sub = styled.p`
   font-size: 0.85rem;
-  color: #888;
+  color: #6f7080;
   margin-bottom: 24px;
   word-break: break-all;
 `
@@ -78,13 +78,13 @@ const Select = styled.select`
   border: 1.5px solid #e8e8e8;
   border-radius: 10px;
   font-size: 0.9rem;
-  color: #1a1a2e;
-  background: #fafafa;
+  color: #17182b;
+  background: #f9f8fc;
 
   &:focus {
-    border-color: #f28cb7;
+    border-color: #7130c9;
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(242, 140, 183, 0.1);
+    box-shadow: 0 0 0 3px rgba(113, 48, 201, 0.1);
   }
 `
 
@@ -93,13 +93,13 @@ const DateInput = styled.input`
   border: 1.5px solid #e8e8e8;
   border-radius: 10px;
   font-size: 0.9rem;
-  color: #1a1a2e;
-  background: #fafafa;
+  color: #17182b;
+  background: #f9f8fc;
 
   &:focus {
-    border-color: #f28cb7;
+    border-color: #7130c9;
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(242, 140, 183, 0.1);
+    box-shadow: 0 0 0 3px rgba(113, 48, 201, 0.1);
   }
 `
 
@@ -114,15 +114,15 @@ const QuickGrantBtn = styled.button`
   padding: 5px 10px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #888;
-  background: #fafafa;
+  color: #6f7080;
+  background: #f9f8fc;
   border: 1px solid #e8e8e8;
   border-radius: 20px;
   transition: all 0.15s;
 
   &:hover {
-    border-color: #f28cb7;
-    color: #f28cb7;
+    border-color: #7130c9;
+    color: #7130c9;
   }
 `
 
@@ -135,7 +135,7 @@ const Hint = styled.p`
 const SaveButton = styled.button<{ loading?: boolean }>`
   width: 100%;
   padding: 12px;
-  background: linear-gradient(135deg, #f28cb7, #e06fa0);
+  background: linear-gradient(135deg, #7130c9, #5e24ad);
   color: #fff;
   font-weight: 700;
   font-size: 0.95rem;
@@ -146,7 +146,7 @@ const SaveButton = styled.button<{ loading?: boolean }>`
   gap: 8px;
   cursor: ${({ loading }) => (loading ? 'not-allowed' : 'pointer')};
   opacity: ${({ loading }) => (loading ? 0.7 : 1)};
-  box-shadow: 0 4px 16px rgba(242, 140, 183, 0.35);
+  box-shadow: 0 4px 16px rgba(113, 48, 201, 0.35);
   margin-top: 8px;
 `
 
@@ -184,7 +184,7 @@ const BarsWrapper = styled.div`
 const Bar = styled.div<{ height: number; active?: boolean }>`
   flex: 1;
   height: ${({ height }) => Math.max(height, 2)}%;
-  background: ${({ active }) => (active ? '#f28cb7' : 'rgba(242, 140, 183, 0.25)')};
+  background: ${({ active }) => (active ? '#7130c9' : 'rgba(113, 48, 201, 0.25)')};
   border-radius: 2px 2px 0 0;
   min-width: 2px;
 `
@@ -274,7 +274,7 @@ export default function EditSubscriptionModal({
         <Header>
           <Title>Edit subscription</Title>
           <CloseBtn onClick={onClose}>
-            <BiX />
+            <IconX size="1em" />
           </CloseBtn>
         </Header>
         <Sub>{email}</Sub>
@@ -325,7 +325,7 @@ export default function EditSubscriptionModal({
         <SaveButton onClick={handleSave} disabled={saving} loading={saving}>
           {saving && (
             <SpinIcon>
-              <BiLoaderAlt />
+              <IconLoader2 size="1em" />
             </SpinIcon>
           )}
           Save

@@ -1,7 +1,7 @@
 import styled from '@emotion/styled'
 import { useEffect, useState, useCallback } from 'react'
 import { keyframes } from '@emotion/react'
-import { BiLoaderAlt, BiTrash, BiUserPlus } from 'react-icons/bi'
+import { IconLoader2, IconTrash, IconUserPlus } from '@tabler/icons-react'
 import { Table } from 'tabulify'
 import type { Column } from 'tabulify'
 import { supabase } from '../lib/supabase'
@@ -21,13 +21,13 @@ const Card = styled.div`
 const Title = styled.h1`
   font-size: 1.4rem;
   font-weight: 800;
-  color: #1a1a2e;
+  color: #17182b;
   margin-bottom: 4px;
 `
 
 const Sub = styled.p`
   font-size: 0.9rem;
-  color: #888;
+  color: #6f7080;
   margin-bottom: 28px;
 `
 
@@ -43,14 +43,14 @@ const Input = styled.input`
   border: 1.5px solid #e8e8e8;
   border-radius: 10px;
   font-size: 0.9rem;
-  color: #1a1a2e;
-  background: #fafafa;
+  color: #17182b;
+  background: #f9f8fc;
   transition: all 0.2s;
 
   &:focus {
-    border-color: #f28cb7;
+    border-color: #7130c9;
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(242, 140, 183, 0.1);
+    box-shadow: 0 0 0 3px rgba(113, 48, 201, 0.1);
   }
 
   &::placeholder {
@@ -63,7 +63,7 @@ const AddButton = styled.button<{ loading?: boolean }>`
   align-items: center;
   gap: 8px;
   padding: 11px 18px;
-  background: linear-gradient(135deg, #f28cb7, #e06fa0);
+  background: linear-gradient(135deg, #7130c9, #5e24ad);
   color: #fff;
   font-weight: 700;
   font-size: 0.9rem;
@@ -71,7 +71,7 @@ const AddButton = styled.button<{ loading?: boolean }>`
   white-space: nowrap;
   cursor: ${({ loading }) => (loading ? 'not-allowed' : 'pointer')};
   opacity: ${({ loading }) => (loading ? 0.7 : 1)};
-  box-shadow: 0 4px 16px rgba(242, 140, 183, 0.35);
+  box-shadow: 0 4px 16px rgba(113, 48, 201, 0.35);
   transition: all 0.2s;
 
   &:hover:not(:disabled) {
@@ -189,7 +189,7 @@ export default function AdminsPage() {
       key: 'id',
       render: (value) => (
         <RemoveBtn onClick={() => handleRemove(value as string)} disabled={removingId === value}>
-          <BiTrash /> Remove
+          <IconTrash size="1em" /> Remove
         </RemoveBtn>
       ),
     },
@@ -213,10 +213,10 @@ export default function AdminsPage() {
         <AddButton type="submit" disabled={adding} loading={adding}>
           {adding ? (
             <SpinIcon>
-              <BiLoaderAlt />
+              <IconLoader2 size="1em" />
             </SpinIcon>
           ) : (
-            <BiUserPlus />
+            <IconUserPlus size="1em" />
           )}
           Add admin
         </AddButton>

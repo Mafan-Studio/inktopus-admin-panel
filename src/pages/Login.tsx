@@ -2,7 +2,7 @@ import styled from '@emotion/styled'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-import { BiEnvelope, BiLock, BiLoaderAlt } from 'react-icons/bi'
+import { IconMail, IconLock, IconLoader2 } from '@tabler/icons-react'
 import { keyframes } from '@emotion/react'
 import { InktopusLogo } from '../components/InktopusLogo'
 
@@ -14,12 +14,12 @@ const spin = keyframes`
 const PageWrapper = styled.div`
   min-height: 100vh;
   display: flex;
-  background: #fafafa;
+  background: #f9f8fc;
 `
 
 const LeftPanel = styled.div`
   flex: 1;
-  background: linear-gradient(135deg, #1a1a2e 0%, #2a1a3e 100%);
+  background: linear-gradient(135deg, #17182b 0%, #2b1f52 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -39,7 +39,7 @@ const LeftPanel = styled.div`
     right: -100px;
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba(242, 140, 183, 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(113, 48, 201, 0.15) 0%, transparent 70%);
   }
 
   &::after {
@@ -49,7 +49,7 @@ const LeftPanel = styled.div`
     left: -100px;
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba(242, 140, 183, 0.08) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(113, 48, 201, 0.08) 0%, transparent 70%);
   }
 `
 
@@ -68,13 +68,13 @@ const PanelTitle = styled.h2`
   letter-spacing: -0.5px;
 
   span {
-    color: #f28cb7;
+    color: #bc9cf0;
   }
 `
 
 const PanelSub = styled.p`
   font-size: 0.95rem;
-  color: #888;
+  color: #a3a4b5;
   line-height: 1.7;
 `
 
@@ -106,14 +106,14 @@ const FormCard = styled.div`
 const FormTitle = styled.h1`
   font-size: 1.8rem;
   font-weight: 800;
-  color: #1a1a2e;
+  color: #17182b;
   letter-spacing: -0.5px;
   margin-bottom: 6px;
 `
 
 const FormSub = styled.p`
   font-size: 0.9rem;
-  color: #888;
+  color: #6f7080;
   margin-bottom: 32px;
 `
 
@@ -156,14 +156,14 @@ const Input = styled.input`
   border: 1.5px solid #e8e8e8;
   border-radius: 10px;
   font-size: 0.95rem;
-  color: #1a1a2e;
-  background: #fafafa;
+  color: #17182b;
+  background: #f9f8fc;
   transition: all 0.2s;
 
   &:focus {
-    border-color: #f28cb7;
+    border-color: #7130c9;
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(242, 140, 183, 0.1);
+    box-shadow: 0 0 0 3px rgba(113, 48, 201, 0.1);
   }
 
   &::placeholder {
@@ -174,7 +174,7 @@ const Input = styled.input`
 const SubmitButton = styled.button<{ loading?: boolean }>`
   width: 100%;
   padding: 13px;
-  background: linear-gradient(135deg, #f28cb7, #e06fa0);
+  background: linear-gradient(135deg, #7130c9, #5e24ad);
   color: #fff;
   font-weight: 700;
   font-size: 1rem;
@@ -187,11 +187,11 @@ const SubmitButton = styled.button<{ loading?: boolean }>`
   justify-content: center;
   gap: 8px;
   margin-top: 4px;
-  box-shadow: 0 4px 16px rgba(242, 140, 183, 0.35);
+  box-shadow: 0 4px 16px rgba(113, 48, 201, 0.35);
 
   &:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(242, 140, 183, 0.45);
+    box-shadow: 0 6px 20px rgba(113, 48, 201, 0.45);
   }
 `
 
@@ -270,7 +270,7 @@ export default function Login() {
               <Label htmlFor="identifier">Username or email</Label>
               <InputWrapper>
                 <InputIcon>
-                  <BiEnvelope />
+                  <IconMail size="1em" />
                 </InputIcon>
                 <Input
                   id="identifier"
@@ -288,7 +288,7 @@ export default function Login() {
               <Label htmlFor="password">Password</Label>
               <InputWrapper>
                 <InputIcon>
-                  <BiLock />
+                  <IconLock size="1em" />
                 </InputIcon>
                 <Input
                   id="password"
@@ -306,7 +306,7 @@ export default function Login() {
               {loading ? (
                 <>
                   <SpinIcon>
-                    <BiLoaderAlt />
+                    <IconLoader2 size="1em" />
                   </SpinIcon>
                   Signing in...
                 </>

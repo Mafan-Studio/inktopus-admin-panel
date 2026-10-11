@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
 import { useEffect, useState, useCallback } from 'react'
-import { BiSearch } from 'react-icons/bi'
+import { IconSearch } from '@tabler/icons-react'
 import { Table } from 'tabulify'
 import type { Column } from 'tabulify'
 import { supabase } from '../lib/supabase'
@@ -18,13 +18,13 @@ const Card = styled.div`
 const Title = styled.h1`
   font-size: 1.4rem;
   font-weight: 800;
-  color: #1a1a2e;
+  color: #17182b;
   margin-bottom: 4px;
 `
 
 const Sub = styled.p`
   font-size: 0.9rem;
-  color: #888;
+  color: #6f7080;
   margin-bottom: 24px;
 `
 
@@ -50,14 +50,14 @@ const SearchInput = styled.input`
   border: 1.5px solid #e8e8e8;
   border-radius: 10px;
   font-size: 0.9rem;
-  color: #1a1a2e;
-  background: #fafafa;
+  color: #17182b;
+  background: #f9f8fc;
   transition: all 0.2s;
 
   &:focus {
-    border-color: #f28cb7;
+    border-color: #7130c9;
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(242, 140, 183, 0.1);
+    box-shadow: 0 0 0 3px rgba(113, 48, 201, 0.1);
   }
 
   &::placeholder {
@@ -71,8 +71,8 @@ const PlanBadge = styled.span<{ pro?: boolean }>`
   border-radius: 20px;
   font-size: 0.75rem;
   font-weight: 700;
-  background: ${({ pro }) => (pro ? 'rgba(242,140,183,0.12)' : '#f5f5f5')};
-  color: ${({ pro }) => (pro ? '#e06fa0' : '#888')};
+  background: ${({ pro }) => (pro ? 'rgba(113, 48, 201, 0.12)' : '#f5f5f5')};
+  color: ${({ pro }) => (pro ? '#5e24ad' : '#6f7080')};
 `
 
 const StatusBadge = styled.span<{ active?: boolean }>`
@@ -164,7 +164,7 @@ export default function UsersPage() {
 
       <SearchWrapper>
         <SearchIcon>
-          <BiSearch />
+          <IconSearch size="1em" />
         </SearchIcon>
         <SearchInput
           type="text"
