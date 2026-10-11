@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
 import { useEffect, useState } from 'react'
-import { BiUser, BiCrown, BiBoltCircle, BiCalendarWeek } from 'react-icons/bi'
+import { IconUser, IconCrown, IconBolt, IconCalendarWeek } from '@tabler/icons-react'
 import { BarChart } from '@mantine/charts'
 import { supabase } from '../lib/supabase'
 
@@ -29,12 +29,12 @@ const StatIconWrap = styled.div`
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: rgba(242, 140, 183, 0.1);
+  background: rgba(113, 48, 201, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.3rem;
-  color: #f28cb7;
+  color: #7130c9;
   flex-shrink: 0;
 `
 
@@ -52,7 +52,7 @@ const StatLabel = styled.p`
 const StatValue = styled.div`
   font-size: 1.3rem;
   font-weight: 800;
-  color: #1a1a2e;
+  color: #17182b;
   letter-spacing: -0.3px;
 `
 
@@ -66,13 +66,13 @@ const Card = styled.div`
 const ChartTitle = styled.h2`
   font-size: 1.1rem;
   font-weight: 800;
-  color: #1a1a2e;
+  color: #17182b;
   margin-bottom: 4px;
 `
 
 const ChartSub = styled.p`
   font-size: 0.85rem;
-  color: #888;
+  color: #6f7080;
   margin-bottom: 24px;
 `
 
@@ -148,7 +148,7 @@ export default function AdminDashboard() {
       <Grid>
         <StatCard>
           <StatIconWrap>
-            <BiUser />
+            <IconUser size="1em" />
           </StatIconWrap>
           <StatContent>
             <StatLabel>Total users</StatLabel>
@@ -158,7 +158,7 @@ export default function AdminDashboard() {
 
         <StatCard>
           <StatIconWrap>
-            <BiCrown />
+            <IconCrown size="1em" />
           </StatIconWrap>
           <StatContent>
             <StatLabel>Active Pro</StatLabel>
@@ -168,7 +168,7 @@ export default function AdminDashboard() {
 
         <StatCard>
           <StatIconWrap>
-            <BiBoltCircle />
+            <IconBolt size="1em" />
           </StatIconWrap>
           <StatContent>
             <StatLabel>Fixes today</StatLabel>
@@ -178,7 +178,7 @@ export default function AdminDashboard() {
 
         <StatCard>
           <StatIconWrap>
-            <BiCalendarWeek />
+            <IconCalendarWeek size="1em" />
           </StatIconWrap>
           <StatContent>
             <StatLabel>Rough MRR</StatLabel>
@@ -199,8 +199,8 @@ export default function AdminDashboard() {
             data={chartData}
             dataKey="date"
             series={[
-              { name: 'Fixes', color: '#f28cb7' },
-              { name: 'Active users', color: '#2a1a3e' },
+              { name: 'Fixes', color: '#7130c9' },
+              { name: 'Active users', color: '#17182b' },
             ]}
             tickLine="y"
             gridAxis="y"

@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
 import { useNavigate } from 'react-router-dom'
-import { BiLockAlt } from 'react-icons/bi'
+import { IconLock } from '@tabler/icons-react'
 import { supabase } from '../lib/supabase'
 import { InktopusLogo } from '../components/InktopusLogo'
 
@@ -11,7 +11,7 @@ const PageWrapper = styled.div`
   align-items: center;
   justify-content: center;
   gap: 24px;
-  background: #fafafa;
+  background: #f9f8fc;
   padding: 24px;
 `
 
@@ -19,24 +19,24 @@ const Icon = styled.div`
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: rgba(242, 140, 183, 0.1);
+  background: rgba(113, 48, 201, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.6rem;
-  color: #f28cb7;
+  color: #7130c9;
 `
 
 const Title = styled.h1`
   font-size: 1.4rem;
   font-weight: 800;
-  color: #1a1a2e;
+  color: #17182b;
   letter-spacing: -0.5px;
 `
 
 const Sub = styled.p`
   font-size: 0.95rem;
-  color: #888;
+  color: #6f7080;
   text-align: center;
   max-width: 320px;
   line-height: 1.6;
@@ -47,7 +47,7 @@ const LogoutBtn = styled.button`
   border-radius: 8px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #888;
+  color: #6f7080;
   background: #fff;
   border: 1.5px solid #e0e0e0;
   transition:
@@ -55,8 +55,8 @@ const LogoutBtn = styled.button`
     color 0.15s;
 
   &:hover {
-    border-color: #f28cb7;
-    color: #f28cb7;
+    border-color: #7130c9;
+    color: #7130c9;
   }
 `
 
@@ -72,7 +72,7 @@ export default function Unauthorized() {
     <PageWrapper>
       <InktopusLogo />
       <Icon>
-        <BiLockAlt />
+        <IconLock size="1em" />
       </Icon>
       <Title>Access restricted</Title>
       <Sub>You're logged in, but this account doesn't have admin access.</Sub>

@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { BiGridAlt, BiUser, BiShieldQuarter, BiLogOut } from 'react-icons/bi'
+import { IconLayoutGrid, IconUser, IconShieldLock, IconLogout } from '@tabler/icons-react'
 import { supabase } from '../lib/supabase'
 import { InktopusLogo } from './InktopusLogo'
 
@@ -12,7 +12,7 @@ const Sidebar = styled.aside`
   left: 0;
   bottom: 0;
   width: ${SIDEBAR_WIDTH}px;
-  background: #1a1a2e;
+  background: #17182b;
   display: flex;
   flex-direction: column;
   padding: 24px 16px;
@@ -41,7 +41,7 @@ const StyledNavLink = styled(NavLink)`
   border-radius: 8px;
   font-size: 0.9rem;
   font-weight: 500;
-  color: #aaa;
+  color: #a3a4b5;
   transition: all 0.15s;
 
   svg {
@@ -55,8 +55,8 @@ const StyledNavLink = styled(NavLink)`
   }
 
   &.active {
-    background: rgba(242, 140, 183, 0.12);
-    color: #f28cb7;
+    background: rgba(113, 48, 201, 0.3);
+    color: #e9ddfb;
   }
 `
 
@@ -68,7 +68,7 @@ const LogoutBtn = styled.button`
   border-radius: 8px;
   font-size: 0.9rem;
   font-weight: 500;
-  color: #aaa;
+  color: #a3a4b5;
   background: transparent;
   transition: all 0.15s;
 
@@ -100,18 +100,18 @@ export default function AdminSidebar() {
 
       <NavSection>
         <StyledNavLink to="/" end>
-          <BiGridAlt /> Dashboard
+          <IconLayoutGrid size="1em" /> Dashboard
         </StyledNavLink>
         <StyledNavLink to="/users">
-          <BiUser /> Users
+          <IconUser size="1em" /> Users
         </StyledNavLink>
         <StyledNavLink to="/admins">
-          <BiShieldQuarter /> Admins
+          <IconShieldLock size="1em" /> Admins
         </StyledNavLink>
       </NavSection>
 
       <LogoutBtn onClick={handleLogout}>
-        <BiLogOut /> Log out
+        <IconLogout size="1em" /> Log out
       </LogoutBtn>
     </Sidebar>
   )

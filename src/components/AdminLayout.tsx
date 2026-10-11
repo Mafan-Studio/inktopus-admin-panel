@@ -5,7 +5,7 @@ import AdminSidebar, { SIDEBAR_WIDTH } from './AdminSidebar'
 
 const PageWrapper = styled.div`
   min-height: 100vh;
-  background: #fafafa;
+  background: #f9f8fc;
 `
 
 const Main = styled.main`
