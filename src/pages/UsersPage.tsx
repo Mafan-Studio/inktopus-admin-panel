@@ -100,6 +100,8 @@ interface AdminUser {
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 
+const isExpired = (periodEnd: string | null) => !!periodEnd && new Date(periodEnd) <= new Date()
+
 const columns: Column<AdminUser>[] = [
   { title: 'Email', key: 'email' },
   {
@@ -110,7 +112,15 @@ const columns: Column<AdminUser>[] = [
   {
     title: 'Plan',
     key: 'plan',
-    render: (value) => <PlanBadge pro={value === 'pro'}>{value}</PlanBadge>,
+    // Same rule as fix-text/website/extension: Pro only counts until current_period_end.
+    render: (value, user) =>
+      value === 'pro' && isExpired(user.current_period_end) ? (
+        <PlanBadge title={`Ended ${formatDate(user.current_period_end as string)}`}>
+          pro (ended)
+        </PlanBadge>
+      ) : (
+        <PlanBadge pro={value === 'pro'}>{value}</PlanBadge>
+      ),
   },
   {
     title: 'Status',
