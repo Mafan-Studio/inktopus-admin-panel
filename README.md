@@ -2,7 +2,7 @@
 
 Internal admin dashboard for Inktopus — user lookup, usage stats, and subscription management. Not customer-facing (see `index.html`'s `noindex` meta tag).
 
-Part of the wider [Inktopus](../Inktopus-CLAUDE.md) product. Talks to the same Supabase project as [`inktopus-website`](../inktopus-website) and [`inktopus-backend`](../inktopus-backend) — no separate backend of its own.
+Part of the wider [Inktopus](../CLAUDE.md) product. Talks to the same Supabase project as [`inktopus-website`](../inktopus-website) and [`inktopus-backend`](../inktopus-backend) — no separate backend of its own.
 
 ---
 
